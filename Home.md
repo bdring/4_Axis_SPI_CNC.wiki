@@ -1,3 +1,7 @@
 Welcome to the 4_Axis_SPI_CNC wiki!
 
-* [CPU Map](https://github.com/bdring/4_Axis_SPI_CNC/wiki/CPU-Map)
+### Compiling the firmware
+
+Use Grbl_ESP32 with spi_daisy_4axis.h machine file
+
+
