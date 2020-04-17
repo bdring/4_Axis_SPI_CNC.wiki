@@ -4,7 +4,9 @@
 
 Main power needs to be on before the USB is connected. The motor drivers will not respond Grbl_ESP32 if the main power is not on.
 
-It is best to have a USB/serial port connected for your first turn on. You will see a lot of important information displayed on the port at startup. You can always force a restart by clicking the reset button on your ESP32 module or by sending [ESP444]RESTART. Typically it will look like this.
+It is best to have a USB/serial port connected for your first turn on. You will see a lot of important information displayed on the port at startup. You can always force a restart by clicking the reset button on your ESP32 module or by sending [ESP444]RESTART. Typically the Grbl_ESP32 related 
+
+[MSG:...] items will look like this.
 
 ```
 [MSG:Grbl_ESP32 Ver 1.1f Date 20200412]
@@ -39,8 +41,14 @@ If you are using the a variable speed signal set the $30=xxxx to the max RPM of 
 
 This controller can use 3 or 4 motor drivers. The optional one is near the relay. The SPI signal loops through the drivers, so a missing one will break the chain and not work. If you do not have a 4th axis driver installed there is a jumper next to it that can be used to close the SPI loop. Do not have a 4th driver and the jump installed or you could damage something.
 
-Never installed or remove a motor driver when anything is powered, including power from a USB connection. It is also bad to connect or disconnect motor wiring with power on.
+Never installed or remove a motor driver when anything is powered, including power from a USB connection. It is also bad to connect or disconnect motor wiring with power on. Driver orientation is very critical. If the driver is reveresed or misaligned you **will damage** a lot of things when power is applied. Look at the text in the corners of the driver and match that with the text on the controller. Double check! 
 
 [Photo]
 
+### Motor Settings
 
+### Using Stallguard
+
+This is an advanced feature and should only be used by advanced users. The controller supports the feature, but it currently requires some code editing to enable it. We are working on making it easier in the future. Please ask on the Slack channel if you need help.
+
+You need to install jumpers under the ESP32 to route the stall signal to the limit switches. Do not have any limit switches connected when the jumpers are installed. You also need to solder in some (2) pin female headers (provided) in the driver sockets.
