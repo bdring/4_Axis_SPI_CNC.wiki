@@ -35,6 +35,8 @@ Make sure the interlock jumper is installed or a switch is installed. This is a 
 
 If you are using the relay, make sure the max RPM is set to 1 with $30=1. This makes sure any RPM you command the spindle to will give a full signal to the relay. Install the jumper at the relay. This jumper is used to break the circuit to the relay if you are using a variable speed spindle or laser.
 
+![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/20200417_130148.jpg)
+
 If you are using the a variable speed signal set the $30=xxxx to the max RPM of the spindle. Make sure the relay jump is not installed or chatter on the relay from low PWM duty cycles will destroy the relay.
 
 ### Using 3 motor drivers. 
@@ -43,7 +45,7 @@ This controller can use 3 or 4 motor drivers. The optional one is near the relay
 
 Never installed or remove a motor driver when anything is powered, including power from a USB connection. It is also bad to connect or disconnect motor wiring with power on. Driver orientation is very critical. If the driver is reveresed or misaligned you **will damage** a lot of things when power is applied. Look at the text in the corners of the driver and match that with the text on the controller. Double check! 
 
-[Photo]
+![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/20200417_130045.jpg)
 
 ### Motor Settings
 
@@ -52,3 +54,5 @@ Never installed or remove a motor driver when anything is powered, including pow
 This is an advanced feature and should only be used by advanced users. The controller supports the feature, but it currently requires some code editing to enable it. We are working on making it easier in the future. Please ask on the Slack channel if you need help.
 
 You need to install jumpers under the ESP32 to route the stall signal to the limit switches. Do not have any limit switches connected when the jumpers are installed. You also need to solder in some (2) pin female headers (provided) in the driver sockets.
+
+![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/20200417_130823.jpg)
