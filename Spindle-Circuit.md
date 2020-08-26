@@ -27,6 +27,7 @@ Basic Settings
 - **$Spindle/Type**=PWM
 - **$Spindle/PWM/Frequency**=5000
 - **$Gcode/MaxS=12000**    (The full speed out your spindle)
+- **$Laser/Mode=Off**
 
 ### Relay Setup
 
