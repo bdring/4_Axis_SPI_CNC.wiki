@@ -56,4 +56,13 @@ There is a fix to the spindle enable issue. If you add this to top of your machi
 
 Do not define a SPINDLE_ENABLE_PIN in your machine definition
 
+Basic Settings
+
+- **$Spindle/Type=Laser**
+- **$Spindle/PWM/Frequency=5000**
+- **$Gcode/MaxS=1000**
+- **$Laser/Mode=On**
+
+**Note:** In Laser Mode the PWM will not be present unless the machine is moving in G1 mode. This prevents burning between cuts.
+
 **Warning:** The issue of the laser turning on if the ESP32 loses power or malfunctions still exists. Be sure to have a separate way to turn off the laser and never leave it unattended.
